@@ -5,13 +5,6 @@ agent:
     type: f1-standard-2
     os_image: ubuntu2404
 blocks:
-  - name: Install Dependencies
-    task:
-      jobs:
-        - name: Install
-          commands:
-            - checkout
-            - pip install -r requirements.txt
   - name: Validate Application
     task:
       jobs:
