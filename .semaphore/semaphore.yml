@@ -1,0 +1,21 @@
+version: v1.0
+name: Flask Validation
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ''
+blocks:
+  - name: Install Dependencies
+    task:
+      jobs:
+        - name: Install
+          commands:
+            - checkout
+            - pip install -r requirements.txt
+  - name: Validate Application
+    task:
+      jobs:
+        - name: Python Validation
+          commands:
+            - checkout
+            - python -m py_compile app.py
